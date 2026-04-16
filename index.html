@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محلل علي - نسخة مصححة</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
+    :root{
+      --bg:#07101f;--card:#111b30;--card2:#16233d;--border:rgba(99,132,199,.16);--text:#eff4ff;--muted:#9db0d3;
+      --accent:#4f8ef7;--good:#22c988;--warn:#f5a623;--bad:#ff4f64;
+    }
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#060912,#0b1222);color:var(--text);font-family:'Tajawal',sans-serif}
+    .wrap{max-width:1280px;margin:auto;padding:20px}
+    .hero{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 0 24px}
+    .title{font:900 32px 'Cairo',sans-serif;margin:0 0 8px}.sub{color:var(--muted);max-width:760px;line-height:1.8}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 24px}
+    .stat,.panel,.card{background:rgba(17,27,48,.9);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+    .stat{padding:14px 16px}.stat .k{color:var(--muted);font-size:12px}.stat .v{font:800 22px 'Cairo',sans-serif}
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:16px}.panel{padding:16px}
+    .panel h3{margin:0 0 12px;font:800 18px 'Cairo',sans-serif}
+    .field{margin-bottom:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c1630;color:var(--text);font-family:inherit}
+    input[type=range]{padding:0}
+    .row{display:flex;gap:8px}.row>*{flex:1}
+    .checks{display:grid;gap:8px}.check{display:flex;align-items:center;gap:8px;font-size:14px}
+    .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+    .toolbar-left{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .card{overflow:hidden;display:flex;flex-direction:column}
+    .card img{width:100%;height:190px;object-fit:cover;background:#0d162d}
+    .card-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .b-good{background:rgba(34,201,136,.12);color:var(--good);border:1px solid rgba(34,201,136,.25)}
+    .b-accent{background:rgba(79,142,247,.12);color:var(--accent);border:1px solid rgba(79,142,247,.25)}
+    .b-warn{background:rgba(245,166,35,.12);color:var(--warn);border:1px solid rgba(245,166,35,.25)}
+    .price{font:900 24px 'Cairo',sans-serif}.muted{color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:10px}
+    .mini .k{font-size:12px;color:var(--muted)} .mini .v{font:800 15px 'Cairo',sans-serif;margin-top:4px}
+    .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+    button{border:0;border-radius:10px;padding:10px 12px;font:700 13px 'Cairo',sans-serif;cursor:pointer}
+    .primary{background:linear-gradient(135deg,#3b7ae8,#6a3ec8);color:#fff}.ghost{background:#192540;color:var(--text);border:1px solid var(--border)}
+    .outline{background:transparent;color:var(--accent);border:1px solid rgba(79,142,247,.3)}
+    .drawer{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:20}
+    .drawer.open{display:flex}.sheet{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0b1327;border:1px solid var(--border);border-radius:20px;padding:18px}
+    .sheet-top{display:grid;grid-template-columns:320px 1fr;gap:16px}.sheet img{width:100%;border-radius:14px;height:300px;object-fit:cover}
+    .score{font:900 28px 'Cairo',sans-serif}
+    .list{margin:0;padding-right:18px}.list li{margin-bottom:6px;line-height:1.7}
+    .dock{position:sticky;bottom:10px;background:rgba(11,19,39,.95);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .empty{padding:40px 20px;text-align:center;color:var(--muted)}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.sheet-top{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1 class="title">محلل علي - نسخة مصححة</h1>
+        <div class="sub">أعدتُ بناء نسخة تعمل من مشروعك لأن النسخة الموجودة داخل ملفات PDF كانت فيها أخطاء نحوية كثيرة ناتجة عن التصدير، مثل عبارات مكسورة في تعريف الثوابت وشروط البحث، لذلك هذه النسخة جاهزة للعمل مباشرة ورفعها على GitHub أو Vercel.</div>
+      </div>
+      <div class="row" style="max-width:420px;width:100%">
+        <button class="primary" id="exportBtn">تصدير النتائج CSV</button>
+        <button class="ghost" id="resetBtn">إعادة الضبط</button>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="layout">
+      <aside class="panel">
+        <h3>الفلاتر</h3>
+        <div class="field"><label>البحث</label><input id="q" placeholder="ابحث باسم المنتج أو الفئة أو الوسوم"></div>
+        <div class="field"><label>الفئة</label><select id="category"></select></div>
+        <div class="field row">
+          <div><label>أقل سعر</label><input id="minPrice" type="number" min="0" value="0"></div>
+          <div><label>أعلى سعر</label><input id="maxPrice" type="number" min="0" value="200"></div>
+        </div>
+        <div class="field row">
+          <div><label>أقل طلب أسبوعي</label><input id="minWeekly" type="number" min="0" value="0"></div>
+          <div><label>أقل إجمالي طلبات</label><input id="minOrders" type="number" min="0" value="0"></div>
+        </div>
+        <div class="field"><label>أقل تقييم</label><input id="minRating" type="range" min="0" max="5" step="0.1" value="0"><div class="muted" id="minRatingVal">0</div></div>
+        <div class="field"><label>أعلى منافسة</label><input id="maxCompetition" type="range" min="0" max="100" step="1" value="100"><div class="muted" id="maxCompetitionVal">100٪</div></div>
+        <div class="checks">
+          <label class="check"><input id="hot" type="checkbox"> فقط المنتجات الرائجة</label>
+          <label class="check"><input id="isNew" type="checkbox"> فقط المنتجات الجديدة</label>
+          <label class="check"><input id="lowComp" type="checkbox"> منافسة منخفضة فقط</label>
+          <label class="check"><input id="hiRating" type="checkbox"> تقييم 4.5 فأكثر</label>
+          <label class="check"><input id="hiDemand" type="checkbox"> طلب أسبوعي 500 فأكثر</label>
+        </div>
+      </aside>
+
+      <main>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <select id="sortBy">
+              <option value="score">الترتيب حسب النقاط</option>
+              <option value="weeklyOrders">الترتيب حسب الطلب الأسبوعي</option>
+              <option value="totalOrders">الترتيب حسب إجمالي الطلبات</option>
+              <option value="rating">الترتيب حسب التقييم</option>
+              <option value="priceAsc">السعر: من الأقل إلى الأعلى</option>
+              <option value="priceDesc">السعر: من الأعلى إلى الأقل</option>
+            </select>
+          </div>
+          <div class="muted" id="count"></div>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="empty" id="empty" hidden>لا توجد نتائج تطابق الفلاتر الحالية.</div>
+        <div class="dock" id="dock" hidden>
+          <div id="dockText"></div>
+          <div class="row" style="max-width:360px;width:100%">
+            <button class="ghost" id="showSaved">المحفوظات</button>
+            <button class="primary" id="showCompared">المقارنة</button>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="sheet">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">تفاصيل المنتج</h3>
+        <button class="ghost" id="closeDrawer">إغلاق</button>
+      </div>
+      <div class="sheet-top" id="sheetContent"></div>
+    </div>
+  </div>
+
+<script>
+const PRODUCTS = [
+  {id:'p01',title:'ساعة ذكية Max Pro بشاشة AMOLED وقياس الأكسجين وضغط الدم',img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800&q=80',price:24.99,totalOrders:47500,weeklyOrders:920,monthlyOrders:3680,rating:4.7,reviews:3820,competition:72,category:'إلكترونيات',country:'CN',date:'2024-01-10',hot:true,isNew:false,tags:['ساعة','صحة','بلوتوث','رياضة'],strengths:['زخم أسبوعي استثنائي','تقييم ممتاز 4.7','قاعدة مراجعات كبيرة'],weaknesses:['منافسة مرتفعة','هامش محدود نسبيًا'],rec:'واعد جدًا للمتقدمين',summary:'منتج رائج باستمرار مع زخم أسبوعي استثنائي.',why:'النمو الأسبوعي المستمر مؤشر قوي على ترند صاعد.'},
+  {id:'p02',title:'مصباح LED قابل للطي للمطالعة مع شحن USB-C',img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80',price:8.99,totalOrders:22300,weeklyOrders:440,monthlyOrders:1760,rating:4.8,reviews:1240,competition:36,category:'منزل وحديقة',country:'CN',date:'2024-03-05',hot:false,isNew:true,tags:['إضاءة','منزل','دراسة','مكتب'],strengths:['تقييم نادر 4.8','منافسة منخفضة','سعر تنافسي'],weaknesses:['هامش منخفض','منتج بسيط'],rec:'ممتاز للمبتدئين',summary:'تقاطع ذهبي بين تقييم مرتفع ومنافسة منخفضة.',why:'الفجوة بين الجودة العالية والمنافسة المنخفضة فرصة ممتازة.'},
+  {id:'p03',title:'حقيبة ظهر مقاومة للماء مع شاحن USB للمسافرين',img:'https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=800&q=80',price:32.5,totalOrders:31800,weeklyOrders:580,monthlyOrders:2320,rating:4.6,reviews:2100,competition:55,category:'موضة وملابس',country:'CN',date:'2023-11-20',hot:true,isNew:false,tags:['حقائب','سفر','تقنية'],strengths:['هامش جيد','ميزة الشاحن مدمجة'],weaknesses:['منافسة متوسطة'],rec:'واعد لمتاجر السفر',summary:'منتج يجمع العملية والتقنية بطلب مستمر.',why:'الجمع بين الشاحن المدمج ومقاومة الماء يصنع عرضًا قويًا.'},
+  {id:'p04',title:'جهاز تدليك احترافي للرقبة والكتفين',img:'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80',price:45,totalOrders:18900,weeklyOrders:395,monthlyOrders:1580,rating:4.5,reviews:980,competition:40,category:'صحة وجمال',country:'CN',date:'2024-02-14',hot:false,isNew:true,tags:['صحة','تدليك','استرخاء'],strengths:['هامش مرتفع','طلب صحي متصاعد'],weaknesses:['سعر أعلى من المتوسط'],rec:'ممتاز لمتاجر الصحة',summary:'منتج صحي مربح بمنافسة معتدلة.',why:'الوعي بالصحة يدفع الطلب على هذا النوع باستمرار.'},
+  {id:'p05',title:'نظارات شمسية UV400 رياضية',img:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80',price:15.99,totalOrders:28500,weeklyOrders:505,monthlyOrders:2020,rating:4.4,reviews:1650,competition:66,category:'رياضة ولياقة',country:'CN',date:'2023-12-01',hot:false,isNew:false,tags:['نظارات','رياضة','UV'],strengths:['سوق واسع','طلب مستقر'],weaknesses:['منافسة عالية','صعب التميز'],rec:'متوسط – يحتاج تميزًا',summary:'منتج رياضي مشهور بطلب جيد.',why:'سوق الرياضة واسع لكنه مزدحم.'},
+  {id:'p06',title:'مجموعة STEM تعليمية للأطفال 500 قطعة',img:'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&q=80',price:28,totalOrders:15600,weeklyOrders:335,monthlyOrders:1340,rating:4.9,reviews:780,competition:28,category:'ألعاب أطفال',country:'CN',date:'2024-04-01',hot:false,isNew:true,tags:['STEM','أطفال','تعليم'],strengths:['تقييم 4.9','منافسة منخفضة جدًا'],weaknesses:['بعض الموسمية'],rec:'فرصة نادرة',summary:'منتج تعليمي قوي جدًا بمنافسة منخفضة.',why:'الألعاب التعليمية في نمو مستمر.'},
+  {id:'p07',title:'غطاء مقعد سيارة فاخر من الجلد',img:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80',price:19.99,totalOrders:41200,weeklyOrders:740,monthlyOrders:2960,rating:4.3,reviews:2890,competition:60,category:'سيارات',country:'CN',date:'2023-09-15',hot:true,isNew:false,tags:['سيارات','جلد','تزيين'],strengths:['طلب أسبوعي مرتفع','سعر تنافسي'],weaknesses:['منافسة مرتفعة'],rec:'جيد – خدمة ممتازة مطلوبة',summary:'منتج رائج بطلب عال.',why:'سوق إكسسوارات السيارات كبير جدًا.'},
+  {id:'p08',title:'سلسلة ذهبية خفيفة 18 قيراط للنساء',img:'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=800&q=80',price:12.5,totalOrders:62100,weeklyOrders:1150,monthlyOrders:4600,rating:4.6,reviews:4210,competition:78,category:'مجوهرات',country:'CN',date:'2023-07-20',hot:true,isNew:false,tags:['مجوهرات','ذهب','نساء'],strengths:['طلب استثنائي','سعر سريع التحويل'],weaknesses:['سوق مشبع جدًا'],rec:'للمتقدمين مع علامة واضحة',summary:'شعبي جدًا لكن شديد المنافسة.',why:'الطلب الأسبوعي العالي جدًا يجعله ملفتًا.'},
+  {id:'p09',title:'فلتر قهوة دائم من الفولاذ المقاوم للصدأ',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80',price:9.99,totalOrders:19400,weeklyOrders:355,monthlyOrders:1420,rating:4.7,reviews:1120,competition:33,category:'منزل وحديقة',country:'CN',date:'2024-02-28',hot:false,isNew:true,tags:['قهوة','استدامة','مطبخ'],strengths:['منافسة منخفضة','ترند الاستدامة'],weaknesses:['هامش محدود'],rec:'ممتاز للمستهلك الواعي',summary:'منتج مستدام في موجة ترند صاعدة.',why:'الابتعاد عن البلاستيك يدعم الطلب عليه.'},
+  {id:'p10',title:'كريم مرطب بمستخلص الكولاجين والهيالورونيك',img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80',price:18,totalOrders:35700,weeklyOrders:640,monthlyOrders:2560,rating:4.5,reviews:2340,competition:57,category:'صحة وجمال',country:'CN',date:'2023-10-15',hot:false,isNew:false,tags:['جمال','بشرة','ترطيب'],strengths:['طلب مستدام','هامش معقول'],weaknesses:['يتطلب ثقة أكبر'],rec:'جيد جدًا – عائد مستدام',summary:'سوق الجمال ينمو والطلب مستقر.',why:'الفئة لديها إنفاق مستمر على هذا النوع.'},
+  {id:'p11',title:'سماعات لاسلكية بإلغاء الضوضاء ANC',img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80',price:39.99,totalOrders:28100,weeklyOrders:595,monthlyOrders:2380,rating:4.6,reviews:1980,competition:68,category:'إلكترونيات',country:'CN',date:'2023-11-10',hot:false,isNew:false,tags:['سماعات','ANC','موسيقى'],strengths:['قيمة جيدة مقابل السعر','ميزة قوية'],weaknesses:['سوق مشبع'],rec:'واعد لمن لديه قناة جاهزة',summary:'سوق كبير لكن مزدحم بالعلامات.',why:'الفجوة السعرية مع العلامات المعروفة مهمة.'},
+  {id:'p12',title:'قلم رقمي احترافي للمصممين والفنانين',img:'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=800&q=80',price:65,totalOrders:8900,weeklyOrders:195,monthlyOrders:780,rating:4.8,reviews:650,competition:25,category:'إلكترونيات',country:'CN',date:'2024-03-20',hot:false,isNew:true,tags:['تصميم','رسم','فنانين'],strengths:['منافسة منخفضة جدًا','هامش قوي'],weaknesses:['نيش متخصص'],rec:'ممتاز للمتخصصين',summary:'منتج نيش بفرصة جيدة جدًا.',why:'سوق الرسم الرقمي في نمو مستمر.'},
+  {id:'p13',title:'مروحة مكتبية صامتة قابلة للطي USB-C',img:'https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?w=800&q=80',price:11.5,totalOrders:52300,weeklyOrders:960,monthlyOrders:3840,rating:4.4,reviews:3100,competition:70,category:'منزل وحديقة',country:'CN',date:'2023-08-01',hot:true,isNew:false,tags:['مكتب','USB','صيف'],strengths:['طلب موسمي قوي','سعر سريع التحويل'],weaknesses:['موسمية','منافسة عالية'],rec:'ممتاز موسميًا',summary:'منتج صيفي قوي يحتاج توقيتًا جيدًا.',why:'الاستعداد قبل الصيف مهم لهذا النوع.'},
+  {id:'p14',title:'ربطة عنق رجالية عصرية مجموعة 3 قطع',img:'https://images.unsplash.com/photo-1598033129183-c4f50f736f10?w=800&q=80',price:22,totalOrders:12400,weeklyOrders:248,monthlyOrders:992,rating:4.5,reviews:680,competition:38,category:'موضة وملابس',country:'CN',date:'2024-01-30',hot:false,isNew:false,tags:['موضة','رجال','إكسسوارات'],strengths:['قيمة مضافة','منافسة معقولة'],weaknesses:['طلب أقل نسبيًا'],rec:'جيد للمتاجر المتخصصة',summary:'منتج راقٍ بقيمة واضحة.',why:'العودة إلى المناسبات تدعم الطلب عليه.'},
+  {id:'p15',title:'جهاز قياس جودة الهواء الداخلي',img:'https://images.unsplash.com/photo-1558089687-f282cbcff0d6?w=800&q=80',price:55,totalOrders:9800,weeklyOrders:215,monthlyOrders:860,rating:4.7,reviews:560,competition:23,category:'منزل وحديقة',country:'CN',date:'2024-03-10',hot:false,isNew:true,tags:['صحة','هواء','ذكي'],strengths:['منافسة منخفضة جدًا','هامش مرتفع'],weaknesses:['يحتاج توعية أكثر'],rec:'واعد جدًا – فرصة مستقبلية',summary:'منتج في ترند الصحة المنزلية.',why:'الوعي بجودة الهواء الداخلي يرتفع بوضوح.'},
+  {id:'p16',title:'حافظة هاتف متعددة الوظائف من الجلد',img:'https://images.unsplash.com/photo-1601784551446-20c9e07dbdbc?w=800&q=80',price:13.99,totalOrders:38200,weeklyOrders:680,monthlyOrders:2720,rating:4.5,reviews:2650,competition:55,category:'إلكترونيات',country:'CN',date:'2023-10-01',hot:false,isNew:false,tags:['هاتف','إكسسوار','جلد'],strengths:['طلب مستمر','سعر مناسب'],weaknesses:['الموديلات تتغير باستمرار'],rec:'جيد – استهلاكي مستمر',summary:'طلب مستدام لا يتأثر كثيرًا بالموسمية.',why:'الهواتف تحتاج إكسسوارات باستمرار.'},
+  {id:'p17',title:'مجموعة أدوات إصلاح المنزل 86 قطعة',img:'https://images.unsplash.com/photo-1581244277943-fe4a777540c9?w=800&q=80',price:42,totalOrders:16800,weeklyOrders:320,monthlyOrders:1280,rating:4.6,reviews:1100,competition:42,category:'منزل وحديقة',country:'CN',date:'2024-01-15',hot:false,isNew:false,tags:['أدوات','إصلاح','منزل'],strengths:['سوق مستقر','هامش جيد'],weaknesses:['أثقل في الشحن'],rec:'جيد جدًا للأسواق العائلية',summary:'منتج عملي بطلب ثابت.',why:'منتجات الصيانة المنزلية مطلوبة دائمًا.'},
+  {id:'p18',title:'ساعة حائط رقمية ذكية LED',img:'https://images.unsplash.com/photo-1563861826100-9cb868ebfdc1?w=800&q=80',price:17.5,totalOrders:24600,weeklyOrders:445,monthlyOrders:1780,rating:4.4,reviews:1560,competition:48,category:'منزل وحديقة',country:'CN',date:'2023-12-20',hot:false,isNew:false,tags:['منزل','ذكي','ديكور'],strengths:['جمالي وعملي','سعر مناسب'],weaknesses:['الذوق يختلف'],rec:'جيد لمتاجر المنزل',summary:'يجمع بين الجمال والوظيفة.',why:'المنتجات الزخرفية العملية تنجح جيدًا كهدية.'}
+];
+
+function calcScore(p){
+  const w=Math.min(p.weeklyOrders/1400,1)*28;
+  const d=Math.min(p.totalOrders/70000,1)*20;
+  const q=Math.max(0,(p.rating-3)/2)*18;
+  const g=(1-p.competition/100)*14;
+  const m=Math.min(p.monthlyOrders/5600,1)*12;
+  const s=Math.min(p.reviews/6000,1)*8;
+  return Math.round(w+d+q+g+m+s);
+}
+function scoreMeta(s){
+  if(s>=82) return {label:'ممتاز',cls:'b-good'};
+  if(s>=65) return {label:'جيد جدًا',cls:'b-accent'};
+  if(s>=45) return {label:'متوسط',cls:'b-warn'};
+  return {label:'ضعيف',cls:'b-warn'};
+}
+const categories=['الكل',...new Set(PRODUCTS.map(p=>p.category))];
+PRODUCTS.forEach(p=>p.score=calcScore(p));
+
+const state={q:'',category:'الكل',minPrice:0,maxPrice:200,minWeekly:0,minOrders:0,minRating:0,maxCompetition:100,hot:false,isNew:false,lowComp:false,hiRating:false,hiDemand:false,sortBy:'score',saved:new Set(),compare:new Set(),open:null};
+
+const els={
+  q:document.getElementById('q'),category:document.getElementById('category'),minPrice:document.getElementById('minPrice'),maxPrice:document.getElementById('maxPrice'),
+  minWeekly:document.getElementById('minWeekly'),minOrders:document.getElementById('minOrders'),minRating:document.getElementById('minRating'),maxCompetition:document.getElementById('maxCompetition'),
+  hot:document.getElementById('hot'),isNew:document.getElementById('isNew'),lowComp:document.getElementById('lowComp'),hiRating:document.getElementById('hiRating'),hiDemand:document.getElementById('hiDemand'),
+  sortBy:document.getElementById('sortBy'),cards:document.getElementById('cards'),count:document.getElementById('count'),empty:document.getElementById('empty'),stats:document.getElementById('stats'),
+  minRatingVal:document.getElementById('minRatingVal'),maxCompetitionVal:document.getElementById('maxCompetitionVal'),drawer:document.getElementById('drawer'),sheetContent:document.getElementById('sheetContent'),dock:document.getElementById('dock'),dockText:document.getElementById('dockText')
+};
+
+categories.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;els.category.appendChild(o);});
+function num(n){return n>=10000?(n/1000).toFixed(1)+'k':n.toLocaleString('ar-SA');}
+function usd(n){return '$'+n.toFixed(2)}
+function trend(p){const t=p.weeklyOrders - (p.monthlyOrders/4); return t>=0 ? 'صاعد' : 'هابط';}
+function filtered(){
+  let r=PRODUCTS.filter(p=>{
+    if(state.category!=='الكل' && p.category!==state.category) return false;
+    if(p.price<state.minPrice || p.price>state.maxPrice) return false;
+    if(p.weeklyOrders<state.minWeekly || p.totalOrders<state.minOrders) return false;
+    if(p.rating<state.minRating || p.competition>state.maxCompetition) return false;
+    if(state.hot && !p.hot) return false;
+    if(state.isNew && !p.isNew) return false;
+    if(state.lowComp && p.competition>40) return false;
+    if(state.hiRating && p.rating<4.5) return false;
+    if(state.hiDemand && p.weeklyOrders<500) return false;
+    if(state.q){
+      const q=state.q.trim();
+      const inTags=p.tags.some(t=>t.includes(q));
+      if(!(p.title.includes(q)||p.category.includes(q)||inTags)) return false;
+    }
+    return true;
+  });
+  r.sort((a,b)=>{
+    if(state.sortBy==='weeklyOrders') return b.weeklyOrders-a.weeklyOrders;
+    if(state.sortBy==='totalOrders') return b.totalOrders-a.totalOrders;
+    if(state.sortBy==='rating') return b.rating-a.rating;
+    if(state.sortBy==='priceAsc') return a.price-b.price;
+    if(state.sortBy==='priceDesc') return b.price-a.price;
+    return b.score-a.score;
+  });
+  return r;
+}
+function renderStats(list){
+  const avg=(arr,fn)=>arr.length?(arr.reduce((s,x)=>s+fn(x),0)/arr.length):0;
+  const top=list[0];
+  const data=[
+    ['عدد النتائج',list.length],['متوسط السعر', '$'+avg(list,p=>p.price).toFixed(2)],['متوسط النقاط', Math.round(avg(list,p=>p.score))],['أعلى منتج', top?top.title:'—']
+  ];
+  els.stats.innerHTML=data.map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+}
+function card(p){
+  const sm=scoreMeta(p.score);
+  return `<article class="card">
+    <img src="${p.img}" alt="${p.title}">
+    <div class="card-body">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${p.hot?`<span class="badge b-good">رائج</span>`:''}
+        ${p.isNew?`<span class="badge b-accent">جديد</span>`:''}
+        <span class="badge ${sm.cls}">${sm.label} · ${p.score}/100</span>
+      </div>
+      <div style="font:800 18px 'Cairo',sans-serif;line-height:1.5">${p.title}</div>
+      <div class="muted">${p.category} · ${p.country==='CN'?'الصين':p.country}</div>
+      <div class="price">${usd(p.price)}</div>
+      <div class="grid2">
+        <div class="mini"><div class="k">الطلب الأسبوعي</div><div class="v">${num(p.weeklyOrders)}</div></div>
+        <div class="mini"><div class="k">إجمالي الطلبات</div><div class="v">${num(p.totalOrders)}</div></div>
+        <div class="mini"><div class="k">التقييم</div><div class="v">${p.rating} ⭐</div></div>
+        <div class="mini"><div class="k">المنافسة</div><div class="v">${p.competition}%</div></div>
+      </div>
+      <div class="muted">${p.summary}</div>
+      <div class="btns">
+        <button class="primary" data-open="${p.id}">التفاصيل</button>
+        <button class="ghost" data-save="${p.id}">${state.saved.has(p.id)?'إزالة الحفظ':'حفظ'}</button>
+        <button class="outline" data-compare="${p.id}">${state.compare.has(p.id)?'إزالة المقارنة':'قارن'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function render(){
+  const list=filtered();
+  renderStats(list);
+  els.count.textContent=`${list.length} نتيجة`;
+  els.cards.innerHTML=list.map(card).join('');
+  els.empty.hidden=list.length!==0;
+  els.cards.hidden=list.length===0;
+  els.minRatingVal.textContent=state.minRating;
+  els.maxCompetitionVal.textContent=state.maxCompetition+'٪';
+  const savedCount=state.saved.size, cmpCount=state.compare.size;
+  els.dock.hidden=!(savedCount||cmpCount);
+  els.dockText.textContent=`المحفوظات: ${savedCount} · المقارنة: ${cmpCount}`;
+}
+function openDetails(id){
+  const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
+  const sm=scoreMeta(p.score);
+  els.sheetContent.innerHTML=`
+    <div><img src="${p.img}" alt="${p.title}"></div>
+    <div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="badge ${sm.cls}">${sm.label} · ${p.score}/100</span><span class="badge b-accent">${trend(p)}</span></div>
+      <div style="font:900 26px 'Cairo',sans-serif;margin-bottom:8px">${p.title}</div>
+      <div class="muted" style="margin-bottom:12px">${p.category} · ${p.country==='CN'?'الصين':p.country} · ${p.date}</div>
+      <div class="price" style="margin-bottom:12px">${usd(p.price)}</div>
+      <div class="grid2" style="margin-bottom:14px">
+        <div class="mini"><div class="k">إجمالي الطلبات</div><div class="v">${num(p.totalOrders)}</div></div>
+        <div class="mini"><div class="k">الطلب الأسبوعي</div><div class="v">${num(p.weeklyOrders)}</div></div>
+        <div class="mini"><div class="k">الطلب الشهري</div><div class="v">${num(p.monthlyOrders)}</div></div>
+        <div class="mini"><div class="k">التقييم والمراجعات</div><div class="v">${p.rating} ⭐ · ${num(p.reviews)}</div></div>
+      </div>
+      <div class="panel" style="padding:12px;margin-bottom:12px"><h3>ملخص سريع</h3><div class="muted">${p.summary}</div></div>
+      <div class="panel" style="padding:12px;margin-bottom:12px"><h3>لماذا قد ينجح؟</h3><div class="muted">${p.why}</div></div>
+      <div class="row" style="align-items:flex-start">
+        <div class="panel" style="padding:12px;flex:1"><h3>نقاط القوة</h3><ul class="list">${p.strengths.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+        <div class="panel" style="padding:12px;flex:1"><h3>نقاط الضعف</h3><ul class="list">${p.weaknesses.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+      </div>
+      <div class="panel" style="padding:12px;margin-top:12px"><h3>التوصية النهائية</h3><div style="font:800 20px 'Cairo',sans-serif">${p.rec}</div></div>
+    </div>`;
+  els.drawer.classList.add('open');
+}
+
+function syncInputs(){
+  ['q','category','minPrice','maxPrice','minWeekly','minOrders','minRating','maxCompetition','hot','isNew','lowComp','hiRating','hiDemand','sortBy'].forEach(k=>{
+    const el=els[k];
+    el.addEventListener('input', ()=>{
+      state[k]=el.type==='checkbox'?el.checked:(el.type==='number'||el.type==='range'?Number(el.value):el.value);
+      render();
+    });
+    el.addEventListener('change', ()=>{
+      state[k]=el.type==='checkbox'?el.checked:(el.type==='number'||el.type==='range'?Number(el.value):el.value);
+      render();
+    });
+  });
+}
+
+syncInputs();
+render();
+
+document.addEventListener('click',e=>{
+  const idOpen=e.target.getAttribute('data-open');
+  const idSave=e.target.getAttribute('data-save');
+  const idCmp=e.target.getAttribute('data-compare');
+  if(idOpen) openDetails(idOpen);
+  if(idSave){ state.saved.has(idSave)?state.saved.delete(idSave):state.saved.add(idSave); render(); }
+  if(idCmp){ state.compare.has(idCmp)?state.compare.delete(idCmp):state.compare.add(idCmp); render(); }
+});
+document.getElementById('closeDrawer').onclick=()=>els.drawer.classList.remove('open');
+els.drawer.addEventListener('click',e=>{ if(e.target===els.drawer) els.drawer.classList.remove('open'); });
+document.getElementById('resetBtn').onclick=()=>{Object.assign(state,{q:'',category:'الكل',minPrice:0,maxPrice:200,minWeekly:0,minOrders:0,minRating:0,maxCompetition:100,hot:false,isNew:false,lowComp:false,hiRating:false,hiDemand:false,sortBy:'score'}); Object.entries(els).forEach(([k,el])=>{if(!el||!(k in state))return; if(el.type==='checkbox')el.checked=state[k]; else if(el.tagName==='SELECT'||el.tagName==='INPUT')el.value=state[k];}); render();};
+document.getElementById('showSaved').onclick=()=>{const ids=[...state.saved]; if(!ids.length){alert('لا توجد منتجات محفوظة');return;} els.cards.innerHTML=PRODUCTS.filter(p=>ids.includes(p.id)).map(card).join(''); els.count.textContent=`${ids.length} محفوظ`;};
+document.getElementById('showCompared').onclick=()=>{const ids=[...state.compare]; if(!ids.length){alert('لا توجد منتجات في المقارنة');return;} els.cards.innerHTML=PRODUCTS.filter(p=>ids.includes(p.id)).map(card).join(''); els.count.textContent=`${ids.length} مقارنة`;};
+document.getElementById('exportBtn').onclick=()=>{
+  const rows=filtered();
+  const headers=['الاسم','السعر','التقييم','الطلب الأسبوعي','الطلب الشهري','إجمالي الطلبات','المنافسة','النقاط','الفئة','التوصية'];
+  const csv='\uFEFF'+[headers.join(','),...rows.map(p=>[
+    '"'+p.title.replaceAll('"','""')+'"',p.price,p.rating,p.weeklyOrders,p.monthlyOrders,p.totalOrders,p.competition+'%',p.score,p.category,'"'+p.rec+'"'
+  ].join(','))].join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='ali-analyzer-results.csv'; a.click(); URL.revokeObjectURL(url);
+};
+</script>
+</body>
+</html>
